@@ -74,6 +74,12 @@ export default defineConfig([
 
   // Ignore patterns
   {
-    ignores: ["docs/dist/**", "**/*.d.ts", ".github/"],
+    ignores: [
+      "docs/dist/**",
+      "**/*.d.ts",
+      ".github/",
+      // Composer dependencies (installed by `composer install`)
+      "vendor/",
+    ],
   },
 ]);
