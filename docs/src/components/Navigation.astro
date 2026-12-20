@@ -53,22 +53,20 @@ const navigationTree = [
   <div x-show="open" x-cloak>
     <nav>
       <dl>
-        {
-          navigationTree.map((section) => (
-            <>
-              <dt>{section.name}</dt>
-              <dd>
-                <ul>
-                  {section.items.map((item) => (
-                    <li>
-                      <a href={item.href}>{item.name}</a>
-                    </li>
-                  ))}
-                </ul>
-              </dd>
-            </>
-          ))
-        }
+        {navigationTree.map((section) => (
+          <>
+            <dt>{section.name}</dt>
+            <dd>
+              <ul>
+                {section.items.map((item) => (
+                  <li>
+                    <a href={item.href}>{item.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </dd>
+          </>
+        ))}
       </dl>
     </nav>
     <footer class="mt-12 text-center font-sans text-xs font-light">

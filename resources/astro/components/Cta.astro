@@ -15,28 +15,24 @@ const { title, links, class: className, ...attrs } = Astro.props;
 ---
 
 <div class:list={["cta", { "with-image": Astro.slots.has("image") }, className]} {...attrs}>
-  {
-    Astro.slots.has("image") && (
-      <figure>
-        <slot name="image" />
-      </figure>
-    )
-  }
+  {Astro.slots.has("image") && (
+    <figure>
+      <slot name="image" />
+    </figure>
+  )}
   <div class="body">
     <h2 class="title">{title}</h2>
     <div class="content">
       <slot />
     </div>
     <div class="links">
-      {
-        links &&
-          links.length > 0 &&
-          links.map((link) => (
-            <Button href={link.href} as="a" color={link.isButton ? "gold" : "link"}>
-              {link.text || "Mehr erfahren"}
-            </Button>
-          ))
-      }
+      {links &&
+        links.length > 0 &&
+        links.map((link) => (
+          <Button href={link.href} as="a" color={link.isButton ? "gold" : "link"}>
+            {link.text || "Mehr erfahren"}
+          </Button>
+        ))}
     </div>
   </div>
   <div class="overlay"></div>
